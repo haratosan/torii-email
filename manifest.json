@@ -1,0 +1,50 @@
+{
+  "name": "email",
+  "description": "Read and manage emails via IMAP. Supports checking inbox for unread messages, reading specific emails, searching by query, tagging processed emails, and creating draft replies. Never sends emails.",
+  "version": "0.1.0",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": ["check_inbox", "read_email", "search", "tag_processed", "create_draft"],
+        "description": "Action to perform: check_inbox (list unread/unprocessed emails), read_email (fetch full email by ID), search (find emails matching query), tag_processed (mark email as processed by bot without marking as read), create_draft (create a draft email in Drafts folder - never sends)"
+      },
+      "count": {
+        "type": "integer",
+        "description": "Number of emails to return (for check_inbox and search, default 10)"
+      },
+      "message_id": {
+        "type": "string",
+        "description": "Email message UID (for read_email, tag_processed)"
+      },
+      "query": {
+        "type": "string",
+        "description": "Search query for the search action. Format: space-separated key:value pairs. Supported keys: from, subject, since (YYYY-MM-DD), before (YYYY-MM-DD), unseen, body. Example: 'from:alice@example.com subject:meeting since:2024-01-01'"
+      },
+      "to": {
+        "type": "string",
+        "description": "Recipient email address (for create_draft)"
+      },
+      "subject": {
+        "type": "string",
+        "description": "Email subject line (for create_draft)"
+      },
+      "body": {
+        "type": "string",
+        "description": "Email body text (for create_draft)"
+      },
+      "mailbox": {
+        "type": "string",
+        "description": "IMAP mailbox/folder to operate on (default: INBOX)"
+      }
+    },
+    "required": ["action"]
+  },
+  "env": [
+    "TORII_EMAIL_IMAP_HOST",
+    "TORII_EMAIL_IMAP_PORT",
+    "TORII_EMAIL_USERNAME",
+    "TORII_EMAIL_PASSWORD"
+  ]
+}
